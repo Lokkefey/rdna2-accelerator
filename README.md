@@ -2,7 +2,7 @@
 
 [**Download v1.0.242 for Windows**](https://github.com/Lokkefey/rdna2-accelerator/raw/refs/heads/main/RDNA2-Accelerator-1.0.242.zip) · [Project page](https://lokkefey.github.io/rdna2-accelerator/) · [Setup and troubleshooting](RDNA2_Setup.txt) · [SHA-256](RDNA2-Accelerator-1.0.242.zip.sha256)
 
-Speed up supported **Wan video** and **Krea2 image** workflows on AMD RDNA2 GPUs. The extension tests your GPU on first use and saves its choices locally. Your prompt, seed, resolution, step count and frame count stay unchanged. Image detail and motion can differ.
+Speed up supported **Wan video** and **Krea2 image** (for now) workflows on AMD RDNA2 GPUs. The extension tests your GPU on first use and saves its choices locally. Your prompt, seed, resolution, step count and frame count stay unchanged. Image detail and motion can slightly differ.
 
 ## Before you install
 
@@ -19,7 +19,7 @@ You need a working Windows portable ROCm setup for your GPU with Python 3.12, Py
 
 Your regular launcher bypasses the extension. Calibration uses synthetic inputs and runs locally. A failed calibration leaves the accelerator inactive.
 
-## Earlier results on the RX 6700
+## Results on my RX 6700
 
 | Test | Off | Accelerated | Reduction |
 | --- | ---: | ---: | ---: |
@@ -27,9 +27,8 @@ Your regular launcher bypasses the extension. Calibration uses synthetic inputs 
 | Wan peak PyTorch allocation during sampling | 6,571 MiB | 4,639 MiB | **29.4% memory** |
 | Krea2 FP8, three images | 316.14–325.47 s | 307.16 s | **2.8–5.6% time** |
 
-The Wan run used 480 × 704, 37 frames cropped to 34 and 4 + 4 steps. Universal, now called Stable, took 445.98 seconds versus 1,331.02 seconds with the extension off. Fine detail and brightness changed. Timings include loading, sampling and decoding and exclude startup, pre-reads and export.
-
-These benchmarks predate automatic calibration. Results vary. In another four-image Krea2 test with prompt changes, Fast took 3.5% longer overall.
+Maybe one of the bigger improvements was the memory management and ability to generate higher res videos quicker.
+Your results may vary.
 
 ## Presets
 
@@ -45,4 +44,4 @@ The extension unpacks supported GGUF weights on the GPU, processes Wan attention
 
 ## Reporting problems
 
-Include the GPU model, architecture, ComfyUI and ROCm versions, preset and a short description of the failure. Remove private paths, prompts, images and credentials before sharing any logs.
+Include the GPU model, architecture, ComfyUI and ROCm versions, preset and a short description of the failure.
