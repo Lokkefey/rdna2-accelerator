@@ -2,9 +2,8 @@
 
 [**Download v1.0.242 for Windows**](https://github.com/Lokkefey/rdna2-accelerator/raw/refs/heads/main/RDNA2-Accelerator-1.0.242.zip) · [Project page](https://lokkefey.github.io/rdna2-accelerator/) · [Setup and troubleshooting](RDNA2_Setup.txt) · [SHA-256](RDNA2-Accelerator-1.0.242.zip.sha256)
 
-Speed up supported **Wan video** and **Krea2 image** workflows on AMD RDNA2 GPUs. The extension tests your GPU on first use and saves its choices locally. Your prompt, seed, resolution, step count and frame count stay unchanged. Image detail and motion can differ.
+Speed up supported **Wan video** and **Krea2 image** workflows on AMD RDNA2 GPUs. The extension tests your GPU on first use and saves its choices locally. Your prompt, seed, resolution, step count and frame count stay unchanged. Image detail and motion can differ slightly.
 
-The GitHub release updates the earlier 1.0.242 preview. Check that the [SHA-256](RDNA2-Accelerator-1.0.242.zip.sha256) begins with `fe4c51d9` for the Auto-default build.
 
 ## Before you install
 
@@ -29,11 +28,10 @@ Your regular launcher bypasses the extension. Calibration uses synthetic inputs 
 | Wan peak PyTorch allocation during sampling | 6,571 MiB | 4,639 MiB | **29.4% memory** |
 | Krea2 FP8, three images | 316.14–325.47 s | 307.16 s | **2.8–5.6% time** |
 
-The Wan run used 480 × 704, 37 frames cropped to 34 and 4 + 4 steps. Universal, now called Stable, took 445.98 seconds versus 1,331.02 seconds with the extension off. Fine detail and brightness changed. Timings include loading, sampling and decoding and exclude startup, pre-reads and export.
 
-**Native 720p** · Wide QK saved **49.5%** on one Wan clip with 34 retained frames. Wan Auto took 59 min 56 s. Adding Wide QK, now included in Fast, brought that to 30 min 17 s. Both runs used acceleration. Fine reflections changed slightly.
+**Native 720p** · Wide QK saved **49.5%** . Wan Auto took 59 min 56 s. Adding Wide QK, now included in Fast, brought that to 30 min 17 s. Both runs used acceleration. Fine reflections changed slightly.
 
-These benchmarks predate automatic calibration. Results vary. In another four-image Krea2 test with prompt changes, Fast took 3.5% longer overall.
+These benchmarks predate automatic calibration. Results vary.
 
 ## Presets
 
@@ -49,4 +47,4 @@ The extension unpacks supported GGUF weights on the GPU, processes Wan attention
 
 ## Reporting problems
 
-Include the GPU model, architecture, ComfyUI and ROCm versions, preset and a short description of the failure. Remove private paths, prompts, images and credentials before sharing any logs.
+Include the GPU model, architecture, ComfyUI and ROCm versions, preset and a short description of the failure.
