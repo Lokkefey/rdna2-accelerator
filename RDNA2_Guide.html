@@ -21,6 +21,7 @@
 <div>Accelerated</div><div class="bar on"></div><b>7 min 26 s</b>
 </div>
 <p><strong>14 min 45 s saved on one clip.</strong> That’s 2.98× the processing rate, a 198% increase. Peak memory allocated by PyTorch during sampling fell from 6,571 to 4,639 MiB.</p>
+<p><strong>49.5% less time at native 720p.</strong> In one earlier Wan test with 34 retained frames, Wide QK cut the time from 59 min 56 s with Wan Auto to 30 min 17 s with Wan Auto plus Wide QK. Fast includes this option. Water reflections changed slightly. This comparison used acceleration in both runs.</p>
 <details><summary>Test conditions and limits</summary><p>Earlier tests, before automatic calibration. Wan GGUF, 480 × 704, 37 frames cropped to 34, 4 + 4 steps. Off took 1,331.02 s and Universal, now called Stable, took 445.98 s. Workflow time includes loading and decoding, excludes startup and export. Allocation excludes other GPU memory. Fine details and brightness changed.</p><p>Krea fast took 307.16 s for three FP8 images versus 316.14 and 325.47 s with acceleration off. In another four-image test with prompt changes Fast took 3.5% longer. Results vary by hardware, model and workflow.</p></details>
 <section><article><strong>Wan video</strong><br>Unpacks GGUF weights on the GPU and processes attention in smaller pieces. Continuous decoding can reduce periodic brightness jumps.</article>
 <article><strong>Krea2 images</strong><br>Reuses text calculations and manages model reloads. Try Stable if repeated prompt edits start to slow down.</article></section>
@@ -29,9 +30,9 @@
 <details><summary>Software requirements</summary><p>Python 3.12, PyTorch 2.14.0+rocm10.1.0, HIP 7.16.26385 and gguf 0.19.0. Tested with ComfyUI 0.48.0. Individual features require matching ComfyUI and loader files. No drivers or models are included.</p></details>
 <h2>Get started</h2>
 <ol><li>Close ComfyUI. Extract the ZIP beside <code>ComfyUI</code> and <code>python_embeded</code>. For an upgrade, follow <b>RDNA2_Setup.txt</b> first.</li>
-<li>Double-click <b>Start_RDNA2.cmd</b>. Press Enter for <b>Stable</b>. On first use, leave the GPU free while the launcher checks accuracy and speed. It saves the results locally and repeats the checks when your setup changes.</li>
+<li>Double-click <b>Start_RDNA2.cmd</b>. Press Enter for <b>Auto</b>. On first use, leave the GPU free while the launcher checks accuracy and speed. It saves the results locally and repeats the checks when your setup changes.</li>
 <li>Look for <b>READY</b>. Open your usual workflow. <b>In use</b> confirms an optimization ran. A failed calibration leaves the accelerator inactive.</li></ol>
 <h2>Choose a preset</h2>
-<p>Start with <b>Stable</b>. Try <b>Auto</b> for different Wan sizes or <b>Fast</b> for extra speed. Detail and motion can change. Try <b>Precision</b> for fewer changes or <b>Off</b> for a comparison with the same startup options.</p>
+<p><b>Auto</b> is the default. Choose <b>Fast</b> for speed. Try <b>Stable</b> if Auto or Fast crashes. Detail and motion can change. Try <b>Precision</b> for fewer changes or <b>Off</b> for a comparison with the same startup options.</p>
 <footer>Your regular launcher bypasses the extension. Calibration uses synthetic data. The accelerator sends no prompts, images or results online.</footer>
 </main></html>

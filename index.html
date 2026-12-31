@@ -33,6 +33,7 @@ section{padding:60px 0;border-bottom:1px solid #d5dbe2}h2{font-size:clamp(29px,3
 <p class="copy">66.5% less time with the same resolution, seed and step count. Fine details and brightness changed.</p></div>
 <div class="stats"><div><div class="metric">29.4% less</div><p>Peak memory allocated by PyTorch during Wan sampling dropped from 6,571 to 4,639 MiB.</p></div>
 <div><div class="metric">2.8–5.6% less time</div><p>Time saved on three Krea2 images against two runs with acceleration off. Another four-image sequence took 3.5% longer.</p></div></div></div>
+<p><strong>49.5% less time at native 720p.</strong> In one earlier Wan test with 34 retained frames, Wide QK cut the time from 59 min 56 s with Wan Auto to 30 min 17 s with Wan Auto plus Wide QK. Fast includes this option. Water reflections changed slightly. This comparison used acceleration in both runs.</p>
 <details><summary>How we measured performance</summary>
 <p>These results come from earlier builds, before automatic calibration. Wan used GGUF weights, 37 native frames cropped to 34 and two four-step passes. Off took 1,331.02 seconds and Universal, now called Stable, took 445.98 seconds. Timings include model loading, sampling and decoding. They exclude startup, file pre-reads and export.</p>
 <p>The three-image Krea fast sequence took 307.16 seconds versus 316.14 and 325.47 seconds with the extension off. Performance depends on the model, available memory and prompt changes. These measurements do not predict results on other GPUs.</p></details>
@@ -40,13 +41,13 @@ section{padding:60px 0;border-bottom:1px solid #d5dbe2}h2{font-size:clamp(29px,3
 <section id="install"><div class="eyebrow">Installation</div><h2>Start with your existing ComfyUI</h2>
 <div class="grid"><div><ol class="steps">
 <li><b>Extract the <a class="textlink" href="RDNA2-Accelerator-1.0.242.zip" download>release ZIP</a></b>Close ComfyUI. Extract beside <code>ComfyUI</code> and <code>python_embeded</code>. If upgrading, read the <a href="RDNA2_Setup.txt">setup notes</a> first.</li>
-<li><b>Run <code>Start_RDNA2.cmd</code></b>Press Enter for Stable. Leave the GPU free during the first calibration. It uses synthetic inputs and saves the results locally.</li>
+<li><b>Run <code>Start_RDNA2.cmd</code></b>Press Enter for <b>Auto</b>. Choose <b>Fast</b> for speed or try <b>Stable</b> if you experience crashes. Leave the GPU free during the first calibration. It uses synthetic inputs and saves the results locally.</li>
 <li><b>Look for <code>READY</code></b>Open your workflow and try a short generation. <code>In use</code> confirms an optimization ran. Your usual launcher bypasses the extension.</li>
 </ol></div>
 <aside><h3>Check compatibility</h3><p><strong>Tested on the RX 6700 10 GB.</strong> Other RDNA2 GPUs are experimental. The extension detects gfx1030 through gfx1036 and requires working Windows ROCm support for your GPU.</p>
 <p>Tested with ComfyUI 0.48.0. Requires Python 3.12, PyTorch 2.14.0+rocm10.1.0, HIP 7.16.26385 and gguf 0.19.0. Matching source files are required for individual optimizations.</p>
 <p>Drivers and models are separate. If calibration fails, the accelerator stays inactive.</p><a href="RDNA2_Setup.txt">Setup and troubleshooting ↗</a></aside></div>
-<details><summary>Which preset should I use?</summary><p>Start with Stable. Choose Auto for varying Wan sizes or Fast to try additional speed optimizations. Detail and motion can change. Precision uses fewer shortcuts. Off keeps the startup flags and disables acceleration.</p></details>
+<details><summary>Which preset should I use?</summary><p>Auto is the default. Fast prioritizes speed. Try Stable if Auto or Fast crashes. Detail and motion can change. Precision uses fewer shortcuts. Off keeps the startup flags and disables acceleration.</p></details>
 </section></main>
 <footer><div class="wrap foot"><span>RDNA2 Accelerator · v1.0.242</span><a href="https://github.com/Lokkefey/rdna2-accelerator/issues">Report an issue ↗</a></div></footer>
 </body></html>

@@ -2,7 +2,8 @@ RDNA2 Accelerator 1.0.242   |   Windows portable
 
 1. Close ComfyUI. Extract the ZIP beside python_embeded and ComfyUI.
    Do not replace an older extension. Keep a backup outside custom_nodes.
-2. Run Start_RDNA2.cmd. Press Enter for Stable. Run a small job first.
+2. Run Start_RDNA2.cmd. Press Enter for Auto. Run a small job first.
+   Choose Fast for speed. If Auto or Fast crashes, try Stable.
 3. Restart to change the preset. Your regular launcher bypasses this add-on.
 
 See RDNA2_Guide.html for the hardware requirements and preset descriptions.
