@@ -1,0 +1,64 @@
+RDNA2 Accelerator 1.0.242   |   Windows portable
+
+1. Close ComfyUI. Extract the ZIP beside python_embeded and ComfyUI.
+   Do not replace an older extension. Keep a backup outside custom_nodes.
+2. Run Start_RDNA2.cmd. Press Enter for Stable. Run a small job first.
+3. Restart to change the preset. Your regular launcher bypasses this add-on.
+
+See RDNA2_Guide.html for the hardware requirements and preset descriptions.
+
+Compatibility
+  Use a working Windows portable ROCm setup. Tested on RX 6700 10 GB.
+  The build checks native gfx1030 through gfx1036, Python 3.12, torch 2.14.0+rocm10.1.0,
+  HIP 7.16.26385 and gguf 0.19.0. ComfyUI 0.48.0 was tested.
+  Only the RX 6700 has been tested on hardware. Other GPUs are experimental.
+  Do not spoof the architecture. Unsupported configurations can run without
+  acceleration. An inactive message is a reason to check compatibility.
+  Use an existing supported ComfyUI-GGUF or comfyui-gguf-reboot loader
+  for GGUF weights. No dependency, model or driver installer is included.
+  The extension checks source files before applying patches. ComfyUI or
+  loader updates can disable some features even on the same GPU.
+
+First launch and updates
+  Close other GPU jobs. On the first enabled launch a separate local process
+  checks the GPU and tests synthetic data. Allow up to 150 seconds.
+  RDNA2 support in the accelerator cannot replace working ROCm and PyTorch
+  libraries built for your chip. Off and ordinary launches skip calibration.
+  Check the console for Calibration passed or Calibration cache hit.
+  An unsuccessful check leaves the accelerator inactive. Restart to retry.
+  The local file accelerator/rdna2-calibration.json stores timing choices
+  and a system signature, no prompts, images or weights. A changed card,
+  driver or runtime invalidates old results. To force a fresh test, run
+  these commands once in a new Command Prompt in the portable folder.
+      set RDNA2_RECALIBRATE=1
+      Start_RDNA2.cmd
+  Close that Command Prompt afterwards. Low-memory devices and integrated
+  graphics use conservative options. An individual model may still not fit.
+  Upgrading from 1.0.241? Close ComfyUI. Back up the old launcher and
+  guides and move the old ComfyUI-RDNA2-Portable folder outside custom_nodes
+  before extracting. Never combine with the separate development extension.
+
+Troubleshooting
+  READY means hooks are installed. Look for "In use" during generation.
+  A matching preset does not guarantee every optimization runs.
+  Close other ComfyUI servers first. This launcher uses the default port.
+  It selects sub-quadratic attention, synchronous offload, FP16 VAE,
+  0.8 GB reserved VRAM and no live previews. Off keeps those same flags.
+  If frames turn black, run these two commands from the portable folder
+  in Command Prompt to let ComfyUI choose VAE precision instead.
+      set RDNA2_SAFE_VAE=1
+      Start_RDNA2.cmd
+  Some Wan VAE shortcuts need FP16. For low memory, try Stable or Off.
+  The accelerator never changes the frame rate or inserts extra frames.
+
+Optional desktop controls
+  If desktop Python 3.12 with Tk is installed, run this from the portable
+  folder for the full selection panel. The basic menu needs no desktop Python.
+      py -3.12 -I ComfyUI\custom_nodes\ComfyUI-RDNA2-Portable\launcher.py --desktop
+
+Privacy and removal
+  The accelerator does not upload data. Manual options and optional timing
+  hints stay within the extension folder. Set RDNA2_LEARN=0 to skip disk hints.
+  To uninstall, close ComfyUI, move ComfyUI\custom_nodes\ComfyUI-RDNA2-Portable
+  outside custom_nodes, then remove only Start_RDNA2.cmd, RDNA2_Setup.txt
+  and RDNA2_Guide.html from the portable folder. Your old launcher still works.

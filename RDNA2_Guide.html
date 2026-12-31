@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDNA2 Accelerator 1.0.242 | Quick guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf1f3;color:#142d40;font:16px/1.48 "Segoe UI",sans-serif}main{max-width:900px;margin:3vw auto;background:white;padding:clamp(20px,4vw,44px);border-top:7px solid #08786d}header{font-weight:700;color:#08786d;letter-spacing:.11em;font-size:13px}h1{font-size:clamp(28px,5vw,41px);letter-spacing:-.04em;margin:8px 0 4px;line-height:1.15}h2{font-size:19px;margin:22px 0 4px}p,ol{margin:6px 0 8px}ol{padding-left:22px}li{margin:4px 0}code{overflow-wrap:anywhere;font-size:.92em}section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}article{padding:14px;background:#eff7f6;border-radius:6px}strong{color:#08665d}footer{margin-top:20px;border-top:1px solid #c9d8db;padding-top:12px;color:#405666;font-size:14px}
+@media(max-width:540px){section{grid-template-columns:1fr}}@media print{body{font-size:11pt;background:white}main{padding:0;margin:0;max-width:none}h1{font-size:26pt}footer{font-size:10pt}section{break-inside:avoid}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stats div{padding:14px;background:#112f44;color:white;border-radius:6px;font-size:14px}.stats b{font-size:clamp(23px,3vw,31px);display:block;color:#89edda;line-height:1.2;margin-bottom:5px}.chart{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px 12px;font-size:14px;margin:16px 0}.bar{height:13px;border-radius:4px}.off{background:#97abb9}.on{background:#08786d;width:33.507%}summary{cursor:pointer;color:#08665d;font-weight:600}details{font-size:14px;margin-top:8px}@media(max-width:520px){.stats{grid-template-columns:1fr}.stats div{display:flex;align-items:center;gap:12px}.stats b{min-width:102px;margin:0}.chart{font-size:12px}}@media print{.stats div,.stats b{color:#142d40}.stats div{border:1px solid #ccc;padding:6px}main{padding:0}body{font-size:9pt}h2{font-size:13pt;margin-top:10px}summary{display:none}.bar{print-color-adjust:exact}section,article,.chart{margin:4px 0}article{padding:6px}}
+</style>
+<main>
+<header>WINDOWS ROCm &nbsp; / &nbsp; COMFYUI PORTABLE &nbsp; / &nbsp; 1.0.242</header>
+<h1>RDNA2 Accelerator</h1>
+<p>Keep your Wan and Krea2 workflows. The accelerator adjusts how your AMD GPU handles the work without changing your prompt, seed, resolution, steps or frame count.</p>
+<h2>What we measured on a Radeon RX 6700 10 GB</h2>
+<div class="stats">
+<div><b>66.5%</b>less time for a Wan video</div>
+<div><b>29.4%</b>lower peak sampling allocation</div>
+<div><b>2.8–5.6%</b>less time for three Krea2 images</div>
+</div>
+<div class="chart">
+<div>Wan · Off</div><div class="bar off"></div><b>22 min 11 s</b>
+<div>Accelerated</div><div class="bar on"></div><b>7 min 26 s</b>
+</div>
+<p><strong>14 min 45 s saved on one clip.</strong> That’s 2.98× the processing rate, a 198% increase. Peak memory allocated by PyTorch during sampling fell from 6,571 to 4,639 MiB.</p>
+<details><summary>Test conditions and limits</summary><p>Earlier tests, before automatic calibration. Wan GGUF, 480 × 704, 37 frames cropped to 34, 4 + 4 steps. Off took 1,331.02 s and Universal, now called Stable, took 445.98 s. Workflow time includes loading and decoding, excludes startup and export. Allocation excludes other GPU memory. Fine details and brightness changed.</p><p>Krea fast took 307.16 s for three FP8 images versus 316.14 and 325.47 s with acceleration off. In another four-image test with prompt changes Fast took 3.5% longer. Results vary by hardware, model and workflow.</p></details>
+<section><article><strong>Wan video</strong><br>Unpacks GGUF weights on the GPU and processes attention in smaller pieces. Continuous decoding can reduce periodic brightness jumps.</article>
+<article><strong>Krea2 images</strong><br>Reuses text calculations and manages model reloads. Try Stable if repeated prompt edits start to slow down.</article></section>
+<h2>Will it work on my PC?</h2>
+<p>Detects RDNA2 targets <b>gfx1030 through gfx1036</b>. Only the RX 6700 has been tested on hardware. Other cards and integrated GPUs are experimental. You need a working Windows portable ROCm build for your GPU. Calibration cannot add missing driver support or make every model fit.</p>
+<details><summary>Software requirements</summary><p>Python 3.12, PyTorch 2.14.0+rocm10.1.0, HIP 7.16.26385 and gguf 0.19.0. Tested with ComfyUI 0.48.0. Individual features require matching ComfyUI and loader files. No drivers or models are included.</p></details>
+<h2>Get started</h2>
+<ol><li>Close ComfyUI. Extract the ZIP beside <code>ComfyUI</code> and <code>python_embeded</code>. For an upgrade, follow <b>RDNA2_Setup.txt</b> first.</li>
+<li>Double-click <b>Start_RDNA2.cmd</b>. Press Enter for <b>Stable</b>. On first use, leave the GPU free while the launcher checks accuracy and speed. It saves the results locally and repeats the checks when your setup changes.</li>
+<li>Look for <b>READY</b>. Open your usual workflow. <b>In use</b> confirms an optimization ran. A failed calibration leaves the accelerator inactive.</li></ol>
+<h2>Choose a preset</h2>
+<p>Start with <b>Stable</b>. Try <b>Auto</b> for different Wan sizes or <b>Fast</b> for extra speed. Detail and motion can change. Try <b>Precision</b> for fewer changes or <b>Off</b> for a comparison with the same startup options.</p>
+<footer>Your regular launcher bypasses the extension. Calibration uses synthetic data. The accelerator sends no prompts, images or results online.</footer>
+</main></html>
